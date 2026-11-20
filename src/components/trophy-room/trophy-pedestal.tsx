@@ -10,18 +10,15 @@ import TrophyIllustration from "./trophy-illustrations";
 interface TrophyPedestalProps {
   achievement: Achievement;
   onSelect: (achievement: Achievement) => void;
-  index: number;
 }
 
 export default function TrophyPedestal({
   achievement,
-  onSelect,
-  index
+  onSelect
 }: TrophyPedestalProps) {
   const isGoldStar = achievement.trophyVariant === "gold-star";
   const isBlueCrystal = achievement.trophyVariant === "blue-crystal";
   const isBronzeLaurel = achievement.trophyVariant === "bronze-laurel";
-  const isSilverCrystal = achievement.trophyVariant === "silver-crystal";
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Enter" || e.key === " ") {

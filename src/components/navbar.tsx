@@ -25,6 +25,10 @@ const MENU_LINKS = [
     url: "#selected-projects"
   },
   {
+    name: "My Trophy Room",
+    url: "#trophy-room"
+  },
+  {
     name: "My Theatre of Dreams",
     url: "#theatre-of-dreams"
   },

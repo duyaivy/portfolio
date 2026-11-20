@@ -6,6 +6,7 @@ import Experiences from "@/src/components/experiences";
 import Flipbook from "@/src/components/flipbook";
 import Skills from "@/src/components/skills";
 import TheatreOfDreams from "@/src/components/theatre-of-dreams";
+import TrophyRoom from "@/src/components/trophy-room/trophy-room";
 
 export const metadata: Metadata = {
   title: "Full Stack Developer",
@@ -40,6 +41,7 @@ export default function Home() {
       <Experiences />
       <Skills />
       <Flipbook />
+      <TrophyRoom />
       <TheatreOfDreams />
       <ContactMe />
     </div>

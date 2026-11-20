@@ -7,7 +7,6 @@ import React, { useRef, useState } from "react";
 
 import SectionTitle from "@/src/components/section-title";
 import { Achievement, achievements } from "@/src/data/achievements";
-import { cn } from "@/src/lib/utils";
 
 import AchievementModal from "./achievement-modal";
 import TrophyPedestal from "./trophy-pedestal";
@@ -158,12 +157,11 @@ export default function TrophyRoom() {
 
             {/* Four Trophies Grid (4 cols on desktop, 2x2 on mobile/tablet) */}
             <div className="relative z-10 grid grid-cols-2 gap-y-10 gap-x-3 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-4">
-              {achievements.map((achievement, idx) => (
+              {achievements.map((achievement) => (
                 <div key={achievement.id} className="trophy-item-reveal">
                   <TrophyPedestal
                     achievement={achievement}
                     onSelect={(item) => setSelectedAchievement(item)}
-                    index={idx}
                   />
                 </div>
               ))}
