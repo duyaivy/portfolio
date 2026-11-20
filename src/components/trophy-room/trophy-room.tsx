@@ -104,12 +104,13 @@ export default function TrophyRoom() {
     >
       {/* Background Architectural Ambient Lighting */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/4 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(218,41,28,0.06)_0%,transparent_70%)] blur-3xl" />
-        <div className="absolute top-1/3 left-1/4 h-[350px] w-[500px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.05)_0%,transparent_70%)] blur-3xl" />
-        <div className="absolute top-1/3 right-1/4 h-[350px] w-[500px] translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(2,132,199,0.05)_0%,transparent_70%)] blur-3xl" />
+        <div className="absolute top-1/4 right-1/3 h-[500px] w-[800px] rounded-full bg-[radial-gradient(circle,rgba(218,41,28,0.06)_0%,transparent_70%)] blur-3xl" />
+        <div className="absolute top-1/3 right-1/4 h-[350px] w-[500px] rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.06)_0%,transparent_70%)] blur-3xl" />
+        <div className="absolute top-1/3 right-10 h-[350px] w-[500px] rounded-full bg-[radial-gradient(circle,rgba(2,132,199,0.06)_0%,transparent_70%)] blur-3xl" />
       </div>
 
-      <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      {/* Main Container - Shifted gracefully towards the right as requested */}
+      <div className="container relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 lg:translate-x-8 xl:translate-x-12">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center">
           <div className="trophy-header-reveal">
@@ -117,8 +118,7 @@ export default function TrophyRoom() {
           </div>
 
           <p className="trophy-header-reveal max-w-2xl text-sm font-medium leading-relaxed text-gray-400 sm:text-base">
-            A collection of milestones that reflect my journey of learning,
-            growing, and striving for excellence.
+            Bộ sưu tập các cột mốc danh dự và học bổng ghi nhận hành trình học tập, rèn luyện và nỗ lực phát triển không ngừng.
           </p>
         </div>
 
@@ -158,7 +158,7 @@ export default function TrophyRoom() {
             {/* Four Trophies Grid (4 cols on desktop, 2x2 on mobile/tablet) */}
             <div className="relative z-10 grid grid-cols-2 gap-y-10 gap-x-3 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-4">
               {achievements.map((achievement) => (
-                <div key={achievement.id} className="trophy-item-reveal">
+                <div key={achievement.id} className="trophy-item-reveal flex justify-center">
                   <TrophyPedestal
                     achievement={achievement}
                     onSelect={(item) => setSelectedAchievement(item)}
@@ -178,7 +178,7 @@ export default function TrophyRoom() {
                   Section IV • Personal Honors
                 </span>
                 <span className="text-[9px] font-semibold text-white/30">
-                  4 Records
+                  {achievements.length} Records
                 </span>
               </div>
             </div>
@@ -189,7 +189,7 @@ export default function TrophyRoom() {
         </div>
       </div>
 
-      {/* Accessible Detail Modal */}
+      {/* Accessible Detail Modal - Mounted cleanly in document.body via Portal */}
       <AchievementModal
         achievement={selectedAchievement}
         onClose={() => setSelectedAchievement(null)}

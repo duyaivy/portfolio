@@ -37,12 +37,21 @@ export default function TrophyPedestal({
         : "from-slate-200/25 via-blue-200/10 to-transparent";
 
   const spotlightHoverColor = isGoldStar
-    ? "group-hover:from-amber-300/65 group-hover:via-amber-400/25 group-focus-visible:from-amber-300/65"
+    ? "group-hover:from-amber-300/70 group-hover:via-amber-400/30 group-focus-visible:from-amber-300/70"
     : isBlueCrystal
-      ? "group-hover:from-cyan-300/60 group-hover:via-sky-400/25 group-focus-visible:from-cyan-300/60"
+      ? "group-hover:from-cyan-300/65 group-hover:via-sky-400/30 group-focus-visible:from-cyan-300/65"
       : isBronzeLaurel
-        ? "group-hover:from-amber-300/50 group-hover:via-amber-500/20 group-focus-visible:from-amber-300/50"
-        : "group-hover:from-slate-100/50 group-hover:via-sky-200/20 group-focus-visible:from-slate-100/50";
+        ? "group-hover:from-amber-300/55 group-hover:via-amber-500/25 group-focus-visible:from-amber-300/55"
+        : "group-hover:from-slate-100/55 group-hover:via-sky-200/25 group-focus-visible:from-slate-100/55";
+
+  // Silhouette aura glow on hover (conforms to trophy contours, NOT a square box!)
+  const hoverTrophyGlow = isGoldStar
+    ? "group-hover:drop-shadow-[0_0_28px_rgba(250,204,21,0.65)]"
+    : isBlueCrystal
+      ? "group-hover:drop-shadow-[0_0_28px_rgba(14,165,233,0.65)]"
+      : isBronzeLaurel
+        ? "group-hover:drop-shadow-[0_0_28px_rgba(245,158,11,0.55)]"
+        : "group-hover:drop-shadow-[0_0_28px_rgba(148,163,184,0.6)]";
 
   const plaqueBorder = isGoldStar
     ? "border-amber-400/60 group-hover:border-amber-300 group-focus-visible:border-amber-300"
@@ -78,7 +87,7 @@ export default function TrophyPedestal({
       onKeyDown={handleKeyDown}
       className={cn(
         "group relative flex cursor-pointer flex-col items-center justify-between",
-        "rounded-xl p-3 sm:p-4 outline-none transition-all duration-300",
+        "w-full rounded-xl p-2 sm:p-3 outline-none transition-all duration-300",
         "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#181818]"
       )}
     >
@@ -125,29 +134,25 @@ export default function TrophyPedestal({
           )}
         />
 
-        {/* Trophy Illustration Container with Hover Lift */}
+        {/* Trophy Illustration Container with Hover Lift & Organic Aura Glow (No square box!) */}
         <div
           className={cn(
             "relative h-[175px] w-[175px] sm:h-[205px] sm:w-[205px]",
-            "transition-transform duration-300 ease-out will-change-transform",
+            "transition-all duration-300 ease-out will-change-transform",
             "group-hover:-translate-y-2.5 group-hover:scale-[1.04]",
-            "group-focus-visible:-translate-y-2.5 group-focus-visible:scale-[1.04]"
+            "group-focus-visible:-translate-y-2.5 group-focus-visible:scale-[1.04]",
+            hoverTrophyGlow
           )}
         >
           <TrophyIllustration
             variant={achievement.trophyVariant}
             className="transition-all duration-300"
           />
-
-          {/* Interactive Metallic Hover Sheen Overlay */}
-          <div className="pointer-events-none absolute inset-0 opacity-0 mix-blend-overlay transition-opacity duration-300 group-hover:opacity-40 group-focus-visible:opacity-40">
-            <div className="h-full w-full bg-gradient-to-tr from-transparent via-white/50 to-transparent" />
-          </div>
         </div>
       </div>
 
       {/* Architectural Display Pedestal Plinth */}
-      <div className="relative z-20 flex w-full max-w-[210px] flex-col items-center">
+      <div className="relative z-20 flex w-full max-w-[225px] flex-col items-center">
         {/* Plinth Top Rim (Perspective Shelf Lip) */}
         <div className="h-1.5 w-full rounded-t-sm bg-gradient-to-r from-[#2a2a2a] via-[#484848] to-[#2a2a2a] shadow-inner" />
 
@@ -159,7 +164,7 @@ export default function TrophyPedestal({
           {/* Engraved Metallic Museum Nameplate */}
           <div
             className={cn(
-              "relative w-full rounded-md border px-2.5 py-1.5 shadow-[inset_0_1px_2px_rgba(255,255,255,0.15),0_2px_6px_rgba(0,0,0,0.6)]",
+              "relative w-full rounded-md border px-2 py-2 shadow-[inset_0_1px_2px_rgba(255,255,255,0.15),0_2px_6px_rgba(0,0,0,0.6)]",
               "bg-gradient-to-b transition-all duration-300",
               plaqueGradient,
               plaqueBorder
@@ -171,18 +176,18 @@ export default function TrophyPedestal({
             <span className="absolute bottom-1 left-1 size-1 rounded-full bg-black/70 shadow-[inset_0_0.5px_0.5px_rgba(255,255,255,0.4)]" />
             <span className="absolute bottom-1 right-1 size-1 rounded-full bg-black/70 shadow-[inset_0_0.5px_0.5px_rgba(255,255,255,0.4)]" />
 
-            {/* Nameplate Content */}
+            {/* Nameplate Content - Fully readable with wrap support, never truncated */}
             <div className="flex flex-col items-center text-center">
               <span
                 className={cn(
-                  "line-clamp-1 text-[11px] font-bold uppercase tracking-[1.4px] transition-colors duration-300 sm:text-[12px]",
+                  "flex min-h-[30px] items-center justify-center text-center text-[10.5px] font-bold uppercase tracking-[1px] leading-tight transition-colors duration-300 sm:text-[11.5px]",
                   plaqueAccentText
                 )}
               >
                 {achievement.shortTitle}
               </span>
 
-              <div className="mt-0.5 flex items-center justify-center gap-1.5 text-[9px] font-medium tracking-[0.8px] text-white/60">
+              <div className="mt-1 flex items-center justify-center gap-1.5 text-[9px] font-medium tracking-[0.8px] text-white/60">
                 {achievement.year && (
                   <span className="text-white/70">{achievement.year}</span>
                 )}

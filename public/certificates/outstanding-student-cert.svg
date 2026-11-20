@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="100%" height="100%">
+  <defs>
+    <linearGradient id="border-gold-royal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#f59e0b" />
+      <stop offset="25%" stopColor="#fef08a" />
+      <stop offset="50%" stopColor="#d97706" />
+      <stop offset="75%" stopColor="#fffbeb" />
+      <stop offset="100%" stopColor="#b45309" />
+    </linearGradient>
+    <radialGradient id="seal-royal-gold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stopColor="#ffffff" />
+      <stop offset="35%" stopColor="#fde047" />
+      <stop offset="75%" stopColor="#d97706" />
+      <stop offset="100%" stopColor="#78350f" />
+    </radialGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Certificate Paper Base -->
+  <rect x="10" y="10" width="780" height="540" rx="12" fill="#fffdf5" stroke="#e2e8f0" stroke-width="2" filter="url(#shadow)"/>
+
+  <!-- Grand Dual Gold Border -->
+  <rect x="24" y="24" width="752" height="512" rx="8" fill="none" stroke="url(#border-gold-royal)" stroke-width="4"/>
+  <rect x="34" y="34" width="732" height="492" rx="6" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="6 3"/>
+
+  <!-- Gold Star Icon Header -->
+  <g transform="translate(400, 70)">
+    <polygon points="0,-18 5,-5 18,-5 8,4 12,17 0,8 -12,17 -8,4 -18,-5 -5,-5" fill="url(#border-gold-royal)"/>
+  </g>
+
+  <text x="400" y="105" text-anchor="middle" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#92400e" letter-spacing="3">ĐẠI HỌC BÁCH KHOA • DANANG UNIVERSITY OF SCIENCE &amp; TECHNOLOGY</text>
+
+  <!-- Main Title -->
+  <text x="400" y="150" text-anchor="middle" font-family="'Inter', sans-serif" font-size="28" font-weight="900" fill="#b45309" letter-spacing="3">CHỨNG NHẬN DANH DỰ</text>
+  <text x="400" y="180" text-anchor="middle" font-family="'Inter', sans-serif" font-size="18" font-weight="800" fill="#da291c" letter-spacing="2">HỌC BỔNG SINH VIÊN XUẤT SẮC TOÀN DIỆN</text>
+  <text x="400" y="202" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#64748b">Niên khóa 2025 – 2026</text>
+
+  <line x1="160" y1="216" x2="640" y2="216" stroke="url(#border-gold-royal)" stroke-width="2"/>
+
+  <!-- Recipient -->
+  <text x="400" y="250" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#64748b" letter-spacing="2">VINH DANH SINH VIÊN</text>
+  <text x="400" y="295" text-anchor="middle" font-family="'Inter', sans-serif" font-size="32" font-weight="900" fill="#0f172a" letter-spacing="2">NGUYỄN QUỐC DUY</text>
+  <text x="400" y="324" text-anchor="middle" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#475569">Thành tích học tập xuất sắc và đóng góp nổi bật trong các hoạt động phong trào</text>
+
+  <!-- Award Seal / Ribbons -->
+  <g transform="translate(140, 465)">
+    <!-- Ribbons -->
+    <path d="M-15 15 L-30 65 L-12 55 L0 68 L0 15 Z" fill="#da291c"/>
+    <path d="M15 15 L30 65 L12 55 L0 68 L0 15 Z" fill="#b91c1c"/>
+    <!-- Medallion -->
+    <circle cx="0" cy="0" r="38" fill="url(#seal-royal-gold)" filter="url(#shadow)"/>
+    <circle cx="0" cy="0" r="33" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 1.5"/>
+    <text x="0" y="-8" text-anchor="middle" font-family="'Inter', sans-serif" font-size="8" font-weight="900" fill="#542307">EXCELLENCE</text>
+    <text x="0" y="6" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="900" fill="#542307">HONOR</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7" font-weight="800" fill="#542307">★ 2025 - 2026 ★</text>
+  </g>
+
+  <!-- Rector Signature -->
+  <g transform="translate(620, 465)">
+    <text x="0" y="-20" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#64748b">Hiệu Trưởng Nhà Trường</text>
+    <path d="M-65 5 C-45 -20, -15 15, 15 -15 C35 15, 65 -5, 75 10" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+    <line x1="-75" y1="20" x2="75" y2="20" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="0" y="35" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#0f172a">Ban Giám Hiệu Phê Duyệt</text>
+  </g>
+</svg>

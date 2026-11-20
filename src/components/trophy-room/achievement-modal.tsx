@@ -1,7 +1,17 @@
 "use client";
 
-import { Award, Calendar, CheckCircle, ExternalLink, X } from "lucide-react";
-import React, { useEffect, useRef } from "react";
+import {
+  Award,
+  Calendar,
+  CheckCircle2,
+  ExternalLink,
+  Maximize2,
+  Sparkles,
+  X
+} from "lucide-react";
+import Image from "next/image";
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { Achievement } from "@/src/data/achievements";
 import { cn } from "@/src/lib/utils";
@@ -17,8 +27,14 @@ export default function AchievementModal({
   achievement,
   onClose
 }: AchievementModalProps) {
+  const [mounted, setMounted] = useState(false);
+  const [showFullCert, setShowFullCert] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Close on Escape key & manage scroll lock
   useEffect(() => {
@@ -34,7 +50,11 @@ export default function AchievementModal({
 
     const handleKeyDown = (e: globalThis.KeyboardEvent) => {
       if (e.key === "Escape") {
-        onClose();
+        if (showFullCert) {
+          setShowFullCert(false);
+        } else {
+          onClose();
+        }
       }
     };
 
@@ -45,9 +65,9 @@ export default function AchievementModal({
       window.removeEventListener("keydown", handleKeyDown);
       clearTimeout(timer);
     };
-  }, [achievement, onClose]);
+  }, [achievement, onClose, showFullCert]);
 
-  if (!achievement) return null;
+  if (!mounted || !achievement) return null;
 
   const isGoldStar = achievement.trophyVariant === "gold-star";
   const isBlueCrystal = achievement.trophyVariant === "blue-crystal";
@@ -69,50 +89,61 @@ export default function AchievementModal({
         ? "bg-amber-600/15 border-amber-500/30 text-amber-400"
         : "bg-slate-500/15 border-slate-400/30 text-slate-300";
 
-  return (
+  const glowColor = isGoldStar
+    ? "bg-amber-500/25"
+    : isBlueCrystal
+      ? "bg-sky-500/25"
+      : isBronzeLaurel
+        ? "bg-amber-600/25"
+        : "bg-slate-400/20";
+
+  const modalContent = (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="achievement-modal-title"
-      className="fixed inset-0 z-[150] flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-5 md:p-6"
     >
       {/* Blurred Dim Backdrop */}
       <div
-        className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity duration-300"
+        className="fixed inset-0 bg-black/85 backdrop-blur-md transition-opacity duration-300"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Modal Dialog Card */}
+      {/* Main Modal Dialog Box */}
       <div
         ref={modalRef}
         onClick={(e) => e.stopPropagation()}
         className={cn(
-          "relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-white/15",
-          "bg-[#1c1c1c] text-white shadow-[0_24px_64px_rgba(0,0,0,0.85)]",
+          "relative z-10 flex flex-col overflow-hidden rounded-2xl border border-white/15",
+          "bg-[#181818] text-white shadow-[0_24px_70px_rgba(0,0,0,0.9)]",
+          "w-[94vw] sm:w-[620px] md:w-[740px] lg:w-[860px] max-w-4xl max-h-[90vh]",
           "animate-in fade-in zoom-in-95 duration-200 ease-out"
         )}
       >
         {/* Subtle Ambient Radial Backlight */}
         <div
           className={cn(
-            "pointer-events-none absolute -top-24 left-1/2 h-64 w-96 -translate-x-1/2 rounded-full blur-3xl opacity-35",
-            isGoldStar
-              ? "bg-amber-500"
-              : isBlueCrystal
-                ? "bg-sky-500"
-                : isBronzeLaurel
-                  ? "bg-amber-700"
-                  : "bg-slate-400"
+            "pointer-events-none absolute -top-24 left-1/2 h-64 w-[480px] -translate-x-1/2 rounded-full blur-3xl",
+            glowColor
           )}
         />
 
-        {/* Header Bar with Close Button */}
-        <div className="relative z-10 flex items-center justify-between border-b border-white/10 px-6 py-4">
-          <div className="flex items-center gap-2">
-            <span className="size-2 rounded-full bg-primary" />
-            <span className="text-[11px] font-bold uppercase tracking-[2px] text-white/60">
-              Exhibition Detail
+        {/* Header Bar */}
+        <div className="relative z-10 flex shrink-0 items-center justify-between border-b border-white/10 bg-[#1f1f1f]/80 px-5 py-3.5 sm:px-6">
+          <div className="flex items-center gap-2.5">
+            <span className="size-2 rounded-full bg-primary shadow-[0_0_8px_rgba(218,41,28,0.8)]" />
+            <span className="text-[11px] font-bold uppercase tracking-[2px] text-white/70">
+              Exhibition Archive • Record
+            </span>
+            <span
+              className={cn(
+                "hidden sm:inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider",
+                badgeBg
+              )}
+            >
+              {achievement.category}
             </span>
           </div>
 
@@ -121,122 +152,213 @@ export default function AchievementModal({
             type="button"
             onClick={onClose}
             aria-label="Close detail modal"
-            className="flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
 
-        {/* Modal Body */}
-        <div className="relative z-10 max-h-[calc(85vh-80px)] overflow-y-auto px-6 py-6 sm:px-8 sm:py-8">
-          <div className="flex flex-col items-center sm:flex-row sm:items-start sm:gap-8">
-            {/* Trophy Artwork Column */}
-            <div className="relative mb-6 flex h-48 w-44 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-b from-[#252525] to-[#161616] p-3 shadow-inner sm:mb-0 sm:h-56 sm:w-48">
-              <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
+        {/* Scrollable Content Body */}
+        <div className="relative z-10 flex-1 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6 space-y-6">
+          {/* Top Hero: Trophy & Title Card */}
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
+            {/* Trophy Pedestal Display Card */}
+            <div className="relative flex h-44 w-36 shrink-0 self-center items-center justify-center rounded-xl border border-white/10 bg-gradient-to-b from-[#252525] to-[#141414] p-3 shadow-inner sm:self-start sm:h-48 sm:w-40">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/10 to-transparent rounded-t-xl" />
               <TrophyIllustration
                 variant={achievement.trophyVariant}
                 className="h-full w-full"
               />
             </div>
 
-            {/* Content Column */}
+            {/* Title & Metadata */}
             <div className="flex flex-1 flex-col text-left">
-              {/* Category Badge */}
-              <div className="mb-2.5 flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[1.2px]",
+                    "inline-flex sm:hidden items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider",
                     badgeBg
                   )}
                 >
-                  <Award size={12} />
+                  <Award size={11} />
                   {achievement.category}
                 </span>
 
                 {achievement.year && (
-                  <span className="inline-flex items-center gap-1 text-[12px] font-medium text-white/60">
-                    <Calendar size={13} className="text-white/40" />
-                    {achievement.year}
+                  <span className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-white/75">
+                    <Calendar size={12} className="text-white/40" />
+                    {achievement.date || achievement.year}
+                  </span>
+                )}
+
+                {achievement.issuer && (
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-gray-400">
+                    Trao bởi:{" "}
+                    <strong className="text-white/90">
+                      {achievement.issuer}
+                    </strong>
                   </span>
                 )}
               </div>
 
-              {/* Title */}
               <h3
                 id="achievement-modal-title"
                 className={cn(
-                  "text-xl font-bold leading-snug sm:text-2xl",
+                  "mt-2 text-xl font-black leading-snug sm:text-2xl",
                   accentColor
                 )}
               >
                 {achievement.title}
               </h3>
 
-              {/* Issuer (if present) */}
-              {achievement.issuer && (
-                <p className="mt-1 text-sm font-medium text-white/70">
-                  Đơn vị trao tặng:{" "}
-                  <span className="font-semibold text-white">
-                    {achievement.issuer}
-                  </span>
-                </p>
-              )}
+              <p className="mt-2 text-sm leading-relaxed text-gray-300">
+                {achievement.description}
+              </p>
 
-              {/* TOEIC Score Highlight Pill */}
-              {achievement.score && (
-                <div className="mt-3 inline-flex items-center gap-2 rounded-lg border border-sky-400/40 bg-sky-950/40 px-3.5 py-1.5">
-                  <CheckCircle size={15} className="text-sky-400" />
-                  <span className="text-xs uppercase tracking-wider text-sky-200">
-                    Điểm số đạt được:
-                  </span>
-                  <span className="text-base font-extrabold text-white">
-                    {achievement.score} / 990
-                  </span>
-                </div>
-              )}
-
-              {/* Description */}
-              <div className="mt-4 border-t border-white/10 pt-4">
-                <p className="text-xs font-bold uppercase tracking-[1.5px] text-white/40">
-                  Mô tả thành tựu
-                </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-gray-300">
-                  {achievement.description}
-                </p>
-              </div>
-
-              {/* Conditional Verification / Certificate Link */}
-              {(achievement.certificateUrl || achievement.verificationUrl) && (
-                <div className="mt-6 flex flex-wrap gap-3">
-                  {achievement.certificateUrl && (
-                    <a
-                      href={achievement.certificateUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              {/* Stats Grid Pills */}
+              {achievement.stats && achievement.stats.length > 0 && (
+                <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {achievement.stats.map((stat, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-lg border border-white/10 bg-[#202020] px-3 py-2 text-center"
                     >
-                      <ExternalLink size={14} />
-                      Xem chứng chỉ
-                    </a>
-                  )}
-
-                  {achievement.verificationUrl && (
-                    <a
-                      href={achievement.verificationUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-white/40 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    >
-                      <ExternalLink size={14} />
-                      Xác thực trực tuyến
-                    </a>
-                  )}
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                        {stat.label}
+                      </span>
+                      <span className="mt-0.5 block text-sm font-black text-white">
+                        {stat.value}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>
           </div>
+
+          {/* Certificate / Official Award Document Preview */}
+          {achievement.certificateImage && (
+            <div className="rounded-xl border border-white/10 bg-[#1f1f1f] p-3.5 sm:p-4">
+              <div className="mb-3 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Sparkles size={14} className="text-amber-400" />
+                  <span className="text-xs font-bold uppercase tracking-[1.5px] text-white/80">
+                    Bằng khen &amp; Chứng nhận chính thức
+                  </span>
+                </div>
+
+                <a
+                  href={achievement.certificateImage}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sky-400 hover:text-sky-300 transition-colors"
+                >
+                  <Maximize2 size={12} />
+                  Mở ảnh gốc
+                </a>
+              </div>
+
+              {/* Interactive Certificate View Container */}
+              <div
+                onClick={() => setShowFullCert(true)}
+                className="group relative cursor-pointer overflow-hidden rounded-lg border border-white/15 bg-black/40 p-2 transition-all hover:border-white/30"
+              >
+                <div className="relative aspect-[16/11] w-full overflow-hidden rounded shadow-2xl">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={achievement.certificateImage}
+                    alt={`Chứng nhận ${achievement.title}`}
+                    className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/20 flex items-center justify-center">
+                    <span className="rounded-full bg-black/75 px-3 py-1.5 text-xs font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100 flex items-center gap-1.5 shadow-lg">
+                      <Maximize2 size={13} />
+                      Click để phóng to
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Key Highlights / Criteria Section */}
+          {achievement.highlights && achievement.highlights.length > 0 && (
+            <div className="rounded-xl border border-white/10 bg-[#1c1c1c] p-4 sm:p-5">
+              <h4 className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[1.5px] text-white/70">
+                <CheckCircle2 size={14} className="text-emerald-400" />
+                Điểm nổi bật &amp; Tiêu chí đạt được
+              </h4>
+              <ul className="space-y-2 text-xs sm:text-sm text-gray-300">
+                {achievement.highlights.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <span className="mt-1 size-1.5 shrink-0 rounded-full bg-primary" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        {/* Modal Footer */}
+        <div className="relative z-10 flex shrink-0 flex-wrap items-center justify-between border-t border-white/10 bg-[#1a1a1a] px-5 py-3.5 sm:px-6">
+          <span className="text-[11px] text-gray-400">
+            Hồ sơ thành tích được lưu trữ vĩnh viễn trong triển lãm cá nhân
+          </span>
+
+          <div className="flex items-center gap-3">
+            {achievement.certificateImage && (
+              <a
+                href={achievement.certificateImage}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/10"
+              >
+                <ExternalLink size={13} />
+                Xem chứng chỉ
+              </a>
+            )}
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-lg bg-primary px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-primary-hover cursor-pointer"
+            >
+              Đóng
+            </button>
+          </div>
         </div>
       </div>
+
+      {/* Lightbox Modal for Full Size Certificate Preview */}
+      {showFullCert && achievement.certificateImage && (
+        <div
+          className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/95 p-4 backdrop-blur-lg"
+          onClick={() => setShowFullCert(false)}
+        >
+          <button
+            type="button"
+            onClick={() => setShowFullCert(false)}
+            className="absolute top-5 right-5 flex size-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+            aria-label="Close enlarged certificate"
+          >
+            <X size={20} />
+          </button>
+          <div
+            className="relative max-h-[92vh] max-w-[95vw] overflow-hidden rounded-xl border border-white/20 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={achievement.certificateImage}
+              alt={`Chứng nhận ${achievement.title}`}
+              className="max-h-[88vh] max-w-full object-contain"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
+
+  return createPortal(modalContent, document.body);
 }
