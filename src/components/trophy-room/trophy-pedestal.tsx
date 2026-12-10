@@ -27,47 +27,48 @@ export default function TrophyPedestal({
     }
   };
 
-  // Variant-specific styling tokens for spotlights, plaques, and glows
+  // Grand Architectural Spotlights
   const spotlightColor = isGoldStar
-    ? "from-amber-300/35 via-amber-400/15 to-transparent"
+    ? "from-amber-300/40 via-amber-500/15 to-transparent"
     : isBlueCrystal
-      ? "from-cyan-300/30 via-sky-500/15 to-transparent"
+      ? "from-cyan-300/35 via-sky-500/15 to-transparent"
       : isBronzeLaurel
-        ? "from-amber-200/25 via-amber-600/10 to-transparent"
-        : "from-slate-200/25 via-blue-200/10 to-transparent";
+        ? "from-amber-200/30 via-amber-600/12 to-transparent"
+        : "from-slate-200/30 via-blue-300/12 to-transparent";
 
   const spotlightHoverColor = isGoldStar
-    ? "group-hover:from-amber-300/70 group-hover:via-amber-400/30 group-focus-visible:from-amber-300/70"
+    ? "group-hover:from-amber-300/80 group-hover:via-amber-400/35 group-focus-visible:from-amber-300/80"
     : isBlueCrystal
-      ? "group-hover:from-cyan-300/65 group-hover:via-sky-400/30 group-focus-visible:from-cyan-300/65"
+      ? "group-hover:from-cyan-300/75 group-hover:via-sky-400/35 group-focus-visible:from-cyan-300/75"
       : isBronzeLaurel
-        ? "group-hover:from-amber-300/55 group-hover:via-amber-500/25 group-focus-visible:from-amber-300/55"
-        : "group-hover:from-slate-100/55 group-hover:via-sky-200/25 group-focus-visible:from-slate-100/55";
+        ? "group-hover:from-amber-300/65 group-hover:via-amber-500/30 group-focus-visible:from-amber-300/65"
+        : "group-hover:from-slate-100/65 group-hover:via-sky-200/30 group-focus-visible:from-slate-100/65";
 
-  // Silhouette aura glow on hover (conforms to trophy contours, NOT a square box!)
+  // Silhouette aura glow on hover
   const hoverTrophyGlow = isGoldStar
-    ? "group-hover:drop-shadow-[0_0_28px_rgba(250,204,21,0.65)]"
+    ? "group-hover:drop-shadow-[0_0_36px_rgba(250,204,21,0.75)]"
     : isBlueCrystal
-      ? "group-hover:drop-shadow-[0_0_28px_rgba(14,165,233,0.65)]"
+      ? "group-hover:drop-shadow-[0_0_36px_rgba(14,165,233,0.75)]"
       : isBronzeLaurel
-        ? "group-hover:drop-shadow-[0_0_28px_rgba(245,158,11,0.55)]"
-        : "group-hover:drop-shadow-[0_0_28px_rgba(148,163,184,0.6)]";
+        ? "group-hover:drop-shadow-[0_0_36px_rgba(245,158,11,0.65)]"
+        : "group-hover:drop-shadow-[0_0_36px_rgba(148,163,184,0.7)]";
 
+  // Pedestal Metallic Plaques
   const plaqueBorder = isGoldStar
-    ? "border-amber-400/60 group-hover:border-amber-300 group-focus-visible:border-amber-300"
+    ? "border-amber-400/70 group-hover:border-amber-300 group-hover:shadow-[0_0_15px_rgba(251,191,36,0.3)]"
     : isBlueCrystal
-      ? "border-sky-400/50 group-hover:border-cyan-300 group-focus-visible:border-cyan-300"
+      ? "border-sky-400/60 group-hover:border-cyan-300 group-hover:shadow-[0_0_15px_rgba(56,189,248,0.3)]"
       : isBronzeLaurel
-        ? "border-amber-600/50 group-hover:border-amber-400 group-focus-visible:border-amber-400"
-        : "border-slate-400/50 group-hover:border-slate-200 group-focus-visible:border-slate-200";
+        ? "border-amber-600/60 group-hover:border-amber-400 group-hover:shadow-[0_0_15px_rgba(245,158,11,0.25)]"
+        : "border-slate-400/60 group-hover:border-slate-200 group-hover:shadow-[0_0_15px_rgba(226,232,240,0.25)]";
 
   const plaqueGradient = isGoldStar
-    ? "from-[#2e1d05] via-[#452b0a] to-[#221503]"
+    ? "from-[#382307] via-[#52330a] to-[#241703]"
     : isBlueCrystal
-      ? "from-[#081b2e] via-[#0d2a45] to-[#061423]"
+      ? "from-[#082038] via-[#0e3455] to-[#06182a]"
       : isBronzeLaurel
-        ? "from-[#291407] via-[#3d1f0b] to-[#1f0e04]"
-        : "from-[#1b222c] via-[#28323f] to-[#151a22]";
+        ? "from-[#331908] via-[#47240c] to-[#221004]"
+        : "from-[#1e2633] via-[#2d3a4d] to-[#161d27]";
 
   const plaqueAccentText = isGoldStar
     ? "text-amber-200 group-hover:text-amber-100"
@@ -86,26 +87,26 @@ export default function TrophyPedestal({
       onClick={() => onSelect(achievement)}
       onKeyDown={handleKeyDown}
       className={cn(
-        "group relative flex cursor-pointer flex-col items-center justify-between",
-        "w-full rounded-xl p-2 sm:p-3 outline-none transition-all duration-300",
-        "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#181818]"
+        "group relative flex w-full cursor-pointer flex-col items-center justify-between",
+        "rounded-2xl p-2 sm:p-3 outline-none transition-all duration-300",
+        "hover:bg-white/[0.02] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#181818]"
       )}
     >
-      {/* Overhead Spotlight Fixture */}
+      {/* 1. Overhead Spotlighting Fixture */}
       <div className="relative z-10 flex flex-col items-center">
-        {/* Spotlight Hardware Canister */}
-        <div className="relative flex h-3 w-8 items-center justify-center rounded-b-md border border-white/20 bg-gradient-to-b from-[#222222] to-[#111111] shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+        {/* Gallery Lighting Rail Canister */}
+        <div className="relative flex h-3.5 w-10 items-center justify-center rounded-b-md border border-white/25 bg-gradient-to-b from-[#2a2a2a] to-[#121212] shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
           <div
             className={cn(
-              "h-1 w-4 rounded-full transition-all duration-300",
+              "h-1.5 w-5 rounded-full transition-all duration-300",
               isGoldStar
-                ? "bg-amber-300 shadow-[0_0_8px_rgba(251,191,36,0.8)]"
+                ? "bg-amber-300 shadow-[0_0_10px_rgba(251,191,36,0.9)]"
                 : isBlueCrystal
-                  ? "bg-cyan-300 shadow-[0_0_8px_rgba(56,189,248,0.8)]"
+                  ? "bg-cyan-300 shadow-[0_0_10px_rgba(56,189,248,0.9)]"
                   : isBronzeLaurel
-                    ? "bg-amber-200 shadow-[0_0_8px_rgba(245,158,11,0.6)]"
-                    : "bg-slate-200 shadow-[0_0_8px_rgba(226,232,240,0.6)]",
-              "group-hover:scale-110 group-focus-visible:scale-110"
+                    ? "bg-amber-200 shadow-[0_0_10px_rgba(245,158,11,0.7)]"
+                    : "bg-slate-200 shadow-[0_0_10px_rgba(226,232,240,0.7)]",
+              "group-hover:scale-125 group-focus-visible:scale-125"
             )}
           />
         </div>
@@ -113,34 +114,39 @@ export default function TrophyPedestal({
         {/* Dynamic Conical Spotlight Beam */}
         <div
           className={cn(
-            "pointer-events-none absolute top-3 h-[250px] w-[180px] sm:h-[280px] sm:w-[210px]",
-            "[clip-path:polygon(42%_0%,58%_0%,100%_100%,0%_100%)]",
+            "pointer-events-none absolute top-3.5 h-[280px] w-[210px] sm:h-[310px] sm:w-[240px]",
+            "[clip-path:polygon(40%_0%,60%_0%,100%_100%,0%_100%)]",
             "bg-gradient-to-b transition-all duration-500 ease-out",
             spotlightColor,
             spotlightHoverColor,
-            isGoldStar ? "opacity-45" : "opacity-35",
-            "group-hover:opacity-90 group-focus-visible:opacity-90"
+            isGoldStar ? "opacity-55" : "opacity-45",
+            "group-hover:opacity-95 group-focus-visible:opacity-95"
           )}
         />
       </div>
 
-      {/* Trophy Display Stage */}
-      <div className="relative z-20 my-2 flex h-[190px] w-full items-center justify-center sm:h-[220px]">
-        {/* Ambient Floor Shadow under Trophy */}
-        <div
-          className={cn(
-            "absolute bottom-2 h-5 w-32 rounded-[100%] bg-black/60 blur-[6px] transition-transform duration-300",
-            "group-hover:scale-90 group-focus-visible:scale-90"
-          )}
-        />
+      {/* 2. Grand Trophy Display Stage */}
+      <div className="relative z-20 my-2 flex h-[215px] w-full items-center justify-center sm:h-[245px]">
+        {/* Illuminated Glass Stage Base Ring */}
+        <div className="absolute bottom-2 flex flex-col items-center">
+          <div
+            className={cn(
+              "h-7 w-40 rounded-[100%] border border-white/20 bg-gradient-to-b from-white/10 to-transparent blur-[1px] transition-all duration-300",
+              "group-hover:scale-105 group-hover:border-white/40",
+              isGoldStar && "border-amber-400/40 bg-amber-400/10",
+              isBlueCrystal && "border-cyan-400/40 bg-cyan-400/10"
+            )}
+          />
+          <div className="h-4 w-32 -mt-3.5 rounded-[100%] bg-black/75 blur-[5px]" />
+        </div>
 
-        {/* Trophy Illustration Container with Hover Lift & Organic Aura Glow (No square box!) */}
+        {/* Trophy Illustration with 3D Float & Aura Glow */}
         <div
           className={cn(
-            "relative h-[175px] w-[175px] sm:h-[205px] sm:w-[205px]",
+            "relative h-[195px] w-[195px] sm:h-[225px] sm:w-[225px]",
             "transition-all duration-300 ease-out will-change-transform",
-            "group-hover:-translate-y-2.5 group-hover:scale-[1.04]",
-            "group-focus-visible:-translate-y-2.5 group-focus-visible:scale-[1.04]",
+            "group-hover:-translate-y-3 group-hover:scale-[1.05]",
+            "group-focus-visible:-translate-y-3 group-focus-visible:scale-[1.05]",
             hoverTrophyGlow
           )}
         >
@@ -151,65 +157,63 @@ export default function TrophyPedestal({
         </div>
       </div>
 
-      {/* Architectural Display Pedestal Plinth */}
-      <div className="relative z-20 flex w-full max-w-[225px] flex-col items-center">
-        {/* Plinth Top Rim (Perspective Shelf Lip) */}
-        <div className="h-1.5 w-full rounded-t-sm bg-gradient-to-r from-[#2a2a2a] via-[#484848] to-[#2a2a2a] shadow-inner" />
+      {/* 3. Grand Museum Pedestal Plinth */}
+      <div className="relative z-20 flex w-full max-w-[245px] flex-col items-center">
+        {/* Tier 1: Plinth Top Perspective Shelf Lip */}
+        <div className="h-2 w-full rounded-t-sm border-t border-white/30 bg-gradient-to-r from-[#2a2a2a] via-[#484848] to-[#2a2a2a] shadow-inner" />
 
-        {/* Plinth Front Facade */}
-        <div className="relative flex w-full flex-col items-center justify-center border-t border-white/10 bg-gradient-to-b from-[#222222] via-[#1a1a1a] to-[#141414] px-2 py-3 shadow-[0_8px_16px_rgba(0,0,0,0.5)]">
-          {/* Subtle Pedestal Floor Reflection Line */}
-          <div className="absolute top-0 h-[1px] w-4/5 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+        {/* Tier 2: Heavy Obsidian Pedestal Block */}
+        <div className="relative flex w-full flex-col items-center justify-center border-t border-white/10 bg-gradient-to-b from-[#242424] via-[#1a1a1a] to-[#121212] px-2.5 py-3 shadow-[0_12px_24px_rgba(0,0,0,0.7)]">
+          {/* Subtle Top Reflection Line */}
+          <div className="absolute top-0 h-[1px] w-4/5 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
 
-          {/* Engraved Metallic Museum Nameplate */}
+          {/* Engraved Metallic Museum Plaque */}
           <div
             className={cn(
-              "relative w-full rounded-md border px-2 py-2 shadow-[inset_0_1px_2px_rgba(255,255,255,0.15),0_2px_6px_rgba(0,0,0,0.6)]",
+              "relative w-full rounded-md border px-2.5 py-2 shadow-[inset_0_1px_2px_rgba(255,255,255,0.2),0_4px_10px_rgba(0,0,0,0.6)]",
               "bg-gradient-to-b transition-all duration-300",
               plaqueGradient,
               plaqueBorder
             )}
           >
             {/* 4 Corner Screws / Studs */}
-            <span className="absolute top-1 left-1 size-1 rounded-full bg-black/70 shadow-[inset_0_0.5px_0.5px_rgba(255,255,255,0.4)]" />
-            <span className="absolute top-1 right-1 size-1 rounded-full bg-black/70 shadow-[inset_0_0.5px_0.5px_rgba(255,255,255,0.4)]" />
-            <span className="absolute bottom-1 left-1 size-1 rounded-full bg-black/70 shadow-[inset_0_0.5px_0.5px_rgba(255,255,255,0.4)]" />
-            <span className="absolute bottom-1 right-1 size-1 rounded-full bg-black/70 shadow-[inset_0_0.5px_0.5px_rgba(255,255,255,0.4)]" />
+            <span className="absolute top-1 left-1 size-1 rounded-full bg-black/80 shadow-[inset_0_0.5px_0.5px_rgba(255,255,255,0.5)]" />
+            <span className="absolute top-1 right-1 size-1 rounded-full bg-black/80 shadow-[inset_0_0.5px_0.5px_rgba(255,255,255,0.5)]" />
+            <span className="absolute bottom-1 left-1 size-1 rounded-full bg-black/80 shadow-[inset_0_0.5px_0.5px_rgba(255,255,255,0.5)]" />
+            <span className="absolute bottom-1 right-1 size-1 rounded-full bg-black/80 shadow-[inset_0_0.5px_0.5px_rgba(255,255,255,0.5)]" />
 
-            {/* Nameplate Content - Fully readable with wrap support, never truncated */}
+            {/* Plaque Title */}
             <div className="flex flex-col items-center text-center">
               <span
                 className={cn(
-                  "flex min-h-[30px] items-center justify-center text-center text-[10.5px] font-bold uppercase tracking-[1px] leading-tight transition-colors duration-300 sm:text-[11.5px]",
+                  "flex min-h-[30px] items-center justify-center text-center text-[11px] font-black uppercase tracking-[1.2px] leading-tight transition-colors duration-300 sm:text-[12px]",
                   plaqueAccentText
                 )}
               >
                 {achievement.shortTitle}
               </span>
 
-              <div className="mt-1 flex items-center justify-center gap-1.5 text-[9px] font-medium tracking-[0.8px] text-white/60">
+              {/* Subtitle / Year / Points */}
+              <div className="mt-1 flex items-center justify-center gap-1.5 text-[9.5px] font-semibold tracking-[0.8px] text-white/70">
                 {achievement.year && (
-                  <span className="text-white/70">{achievement.year}</span>
+                  <span className="text-white/80">{achievement.year}</span>
                 )}
                 {achievement.score && (
-                  <span className="font-semibold text-sky-300">
+                  <span className="font-extrabold text-sky-300">
                     {achievement.score} PTS
                   </span>
-                )}
-                {achievement.issuer && !achievement.year && (
-                  <span className="text-white/70">{achievement.issuer}</span>
                 )}
               </div>
             </div>
 
-            {/* Nameplate Sheen Gradient Animation on Hover */}
+            {/* Plaque Sheen Gradient Animation on Hover */}
             <div className="pointer-events-none absolute inset-0 rounded-md bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
           </div>
 
-          {/* Interactive Hint Indicator */}
-          <div className="mt-2 flex items-center gap-1 opacity-60 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-            <span className="size-1 rounded-full bg-primary" />
-            <span className="text-[9px] font-semibold uppercase tracking-[1px] text-white/50 group-hover:text-primary">
+          {/* Clean Interactive Inspection Hint */}
+          <div className="mt-2 flex items-center gap-1.5 opacity-60 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+            <span className="size-1 rounded-full bg-primary shadow-[0_0_6px_rgba(218,41,28,0.9)]" />
+            <span className="text-[9.5px] font-bold uppercase tracking-[1.2px] text-white/60 group-hover:text-primary transition-colors">
               View Details
             </span>
           </div>

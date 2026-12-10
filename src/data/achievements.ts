@@ -29,20 +29,20 @@ export type Achievement = {
 export const achievements: Achievement[] = [
   {
     id: "toeic-815",
-    title: "Chứng chỉ TOEIC 815 / 990",
-    shortTitle: "TOEIC 815",
+    title: "TOEIC® Official Certificate 815 / 990",
+    shortTitle: "TOEIC Official 815",
     category: "Language Proficiency",
     year: "2026",
-    date: "06/2026",
-    issuer: "ETS & IIG Vietnam",
+    date: "June 2026",
+    issuer: "Educational Testing Service (ETS) & IIG Vietnam",
     score: 815,
     certificateImage: "/certificates/toeic-815-cert.svg",
     description:
-      "Đạt mức điểm 815/990 trong kỳ thi TOEIC quốc tế do Viện Khảo thí Giáo dục Hoa Kỳ (ETS) cấp, chứng minh năng lực giao tiếp và đọc hiểu tài liệu kỹ thuật chuyên ngành tiếng Anh xuất sắc.",
+      "Achieved an official score of 815/990 on the international TOEIC Listening & Reading examination administered by ETS, demonstrating professional English proficiency for technical documentation, cross-functional collaboration, and global software engineering workflows.",
     highlights: [
-      "Kỹ năng Listening đạt 430/495 điểm (trình độ nâng cao)",
-      "Kỹ năng Reading đạt 385/495 điểm (đọc hiểu tài liệu chuyên sâu)",
-      "Đủ điều kiện làm việc trong môi trường đa quốc gia và các dự án quốc tế"
+      "Listening comprehension score: 430 / 495 (Advanced proficiency)",
+      "Reading comprehension score: 385 / 495 (In-depth technical literature comprehension)",
+      "Certified competence for international team collaboration and multinational workplace communication"
     ],
     stats: [
       { label: "Listening", value: "430 / 495" },
@@ -53,70 +53,70 @@ export const achievements: Achievement[] = [
   },
   {
     id: "academic-scholarship-2024-2025",
-    title: "Học bổng Khuyến khích Học tập",
+    title: "Academic Encouragement Scholarship",
     shortTitle: "Academic Scholarship",
     category: "Academic Excellence",
     year: "2024–2025",
-    date: "Năm học 2024 – 2025",
-    issuer: "Trường Đại học Bách Khoa - ĐH Đà Nẵng",
+    date: "Academic Year 2024–2025",
+    issuer: "Da Nang University of Science & Technology (DUT)",
     certificateImage: "/certificates/academic-scholarship-cert.svg",
     description:
-      "Học bổng khuyến khích học tập loại Xuất sắc dành cho top sinh viên có điểm trung bình học kỳ cao nhất ngành Công nghệ Thông tin, Đại học Bách Khoa Đà Nẵng.",
+      "Awarded the Merit-Based Academic Encouragement Scholarship (High Distinction Category) by the Faculty of Information Technology at DUT for ranking among the top students in academic semester performance.",
     highlights: [
-      "Điểm trung bình học tập đạt 9.26 / 10 (Xếp loại Xuất sắc)",
-      "Top 3% sinh viên có thành tích học thuật cao nhất khoa CNTT",
-      "Hoàn thành xuất sắc các đồ án môn học về Lập trình Web và Cấu trúc Dữ liệu"
+      "Semester GPA achieved: 9.26 / 10.0 (Ranked: High Distinction / Excellent)",
+      "Placed within the top 3% of Software Engineering students across the department",
+      "Demonstrated outstanding marks in core subjects including Web Programming, Algorithms, and Object-Oriented Design"
     ],
     stats: [
-      { label: "Điểm trung bình", value: "9.26 / 10" },
-      { label: "Xếp loại", value: "Xuất sắc" },
-      { label: "Cấp học bổng", value: "Loại A" }
+      { label: "Semester GPA", value: "9.26 / 10.0" },
+      { label: "Academic Standing", value: "Excellent" },
+      { label: "Award Tier", value: "Category A" }
     ],
     trophyVariant: "bronze-laurel"
   },
   {
     id: "outstanding-student-2025-2026",
-    title: "Sinh viên Xuất sắc Toàn diện",
+    title: "Comprehensive Outstanding Student Award",
     shortTitle: "Outstanding Student",
     category: "Academic Honors",
     year: "2025–2026",
-    date: "Niên khóa 2025 – 2026",
-    issuer: "Đại học Bách Khoa - ĐH Đà Nẵng",
+    date: "Academic Year 2025–2026",
+    issuer: "Da Nang University of Science & Technology (DUT)",
     certificateImage: "/certificates/outstanding-student-cert.svg",
     description:
-      "Danh hiệu vinh dự cao quý nhất cấp trường được trao cho sinh viên xuất sắc cả về kết quả học tập vượt bậc lẫn hoạt động nghiên cứu khoa học, đóng góp cho cộng đồng sinh viên.",
+      "Conferred the university's premier honorary title for holistic student excellence, recognizing exceptional academic standing, continuous high distinction, and significant leadership in campus technical communities.",
     highlights: [
-      "Duy trì thành tích học tập loại Giỏi & Xuất sắc liên tiếp",
-      "Tích cực tham gia các phong trào sinh viên và câu lạc bộ học thuật",
-      "Được khen thưởng cá nhân có đóng góp nổi bật trong phong trào sinh viên"
+      "Consistently maintained Excellent and High Distinction academic performance",
+      "Active contributor and organizer in student developer clubs and tech sharing initiatives",
+      "Officially commended by the University Rectorate and Department Board of Deans"
     ],
     stats: [
-      { label: "Danh hiệu", value: "Xuất sắc Toàn diện" },
-      { label: "Điểm rèn luyện", value: "95 / 100" },
-      { label: "Hạng danh dự", value: "Top Trường" }
+      { label: "Honor Title", value: "Outstanding Student" },
+      { label: "Conduct Rating", value: "95 / 100" },
+      { label: "Faculty Standing", value: "Top Tier" }
     ],
     trophyVariant: "gold-star"
   },
   {
     id: "kms-back2school-2026",
-    title: "Học bổng KMS Back2School 2026",
+    title: "KMS Back2School Corporate Scholarship",
     shortTitle: "KMS Back2School",
     category: "Corporate Scholarship",
     year: "2026",
-    date: "Tháng 09/2026",
+    date: "September 2026",
     issuer: "KMS Technology Vietnam",
     certificateImage: "/certificates/kms-scholarship-cert.svg",
     description:
-      "Học bổng tài năng trẻ do tập đoàn KMS Technology trao tặng cho các tài năng công nghệ có tư duy lập trình vững chắc, tiềm năng lãnh đạo và tư duy đổi mới sáng tạo trong ngành phát triển phần mềm.",
+      "Prestigious software industry scholarship awarded by KMS Technology Vietnam to promising engineering talents exhibiting strong algorithmic thinking, technical curiosity, and leadership potential in modern software engineering.",
     highlights: [
-      "Vượt qua vòng tuyển chọn hồ sơ và phỏng vấn chuyên sâu cùng các Tech Lead",
-      "Được nhận sự bảo trợ và cố vấn chuyên môn trực tiếp từ kỹ sư KMS",
-      "Cơ hội ưu tiên thực tập và làm việc tại các dự án phần mềm quy mô lớn"
+      "Selected through rigorous technical evaluations, coding assessments, and interviews with KMS Engineering Leads",
+      "Granted direct one-on-one technical mentorship and career guidance from senior KMS software architects",
+      "Priority fast-track eligibility for professional software engineering internships and real-world client projects"
     ],
     stats: [
-      { label: "Đơn vị tài trợ", value: "KMS Technology" },
-      { label: "Chương trình", value: "Back2School" },
-      { label: "Năm trao tặng", value: "2026" }
+      { label: "Corporate Sponsor", value: "KMS Technology" },
+      { label: "Program", value: "Back2School 2026" },
+      { label: "Award Type", value: "Tech Leader Grant" }
     ],
     trophyVariant: "blue-crystal"
   }

@@ -9,7 +9,6 @@ import {
   Sparkles,
   X
 } from "lucide-react";
-import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -193,7 +192,7 @@ export default function AchievementModal({
 
                 {achievement.issuer && (
                   <span className="inline-flex items-center gap-1 text-[11px] font-medium text-gray-400">
-                    Trao bởi:{" "}
+                    Issued by:{" "}
                     <strong className="text-white/90">
                       {achievement.issuer}
                     </strong>
@@ -243,7 +242,7 @@ export default function AchievementModal({
                 <div className="flex items-center gap-2">
                   <Sparkles size={14} className="text-amber-400" />
                   <span className="text-xs font-bold uppercase tracking-[1.5px] text-white/80">
-                    Bằng khen &amp; Chứng nhận chính thức
+                    Official Certificate &amp; Award Record
                   </span>
                 </div>
 
@@ -254,7 +253,7 @@ export default function AchievementModal({
                   className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sky-400 hover:text-sky-300 transition-colors"
                 >
                   <Maximize2 size={12} />
-                  Mở ảnh gốc
+                  Open Original
                 </a>
               </div>
 
@@ -267,13 +266,13 @@ export default function AchievementModal({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={achievement.certificateImage}
-                    alt={`Chứng nhận ${achievement.title}`}
+                    alt={`Certificate - ${achievement.title}`}
                     className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/20 flex items-center justify-center">
                     <span className="rounded-full bg-black/75 px-3 py-1.5 text-xs font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100 flex items-center gap-1.5 shadow-lg">
                       <Maximize2 size={13} />
-                      Click để phóng to
+                      Click to Enlarge
                     </span>
                   </div>
                 </div>
@@ -286,7 +285,7 @@ export default function AchievementModal({
             <div className="rounded-xl border border-white/10 bg-[#1c1c1c] p-4 sm:p-5">
               <h4 className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[1.5px] text-white/70">
                 <CheckCircle2 size={14} className="text-emerald-400" />
-                Điểm nổi bật &amp; Tiêu chí đạt được
+                Key Highlights &amp; Evaluation Criteria
               </h4>
               <ul className="space-y-2 text-xs sm:text-sm text-gray-300">
                 {achievement.highlights.map((item, idx) => (
@@ -303,7 +302,7 @@ export default function AchievementModal({
         {/* Modal Footer */}
         <div className="relative z-10 flex shrink-0 flex-wrap items-center justify-between border-t border-white/10 bg-[#1a1a1a] px-5 py-3.5 sm:px-6">
           <span className="text-[11px] text-gray-400">
-            Hồ sơ thành tích được lưu trữ vĩnh viễn trong triển lãm cá nhân
+            Permanently archived in personal honors exhibition
           </span>
 
           <div className="flex items-center gap-3">
@@ -315,7 +314,7 @@ export default function AchievementModal({
                 className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/10"
               >
                 <ExternalLink size={13} />
-                Xem chứng chỉ
+                View Certificate
               </a>
             )}
 
@@ -324,7 +323,7 @@ export default function AchievementModal({
               onClick={onClose}
               className="rounded-lg bg-primary px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-primary-hover cursor-pointer"
             >
-              Đóng
+              Close
             </button>
           </div>
         </div>
@@ -351,7 +350,7 @@ export default function AchievementModal({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={achievement.certificateImage}
-              alt={`Chứng nhận ${achievement.title}`}
+              alt={`Certificate - ${achievement.title}`}
               className="max-h-[88vh] max-w-full object-contain"
             />
           </div>

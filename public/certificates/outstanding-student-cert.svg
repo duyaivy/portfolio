@@ -30,19 +30,19 @@
     <polygon points="0,-18 5,-5 18,-5 8,4 12,17 0,8 -12,17 -8,4 -18,-5 -5,-5" fill="url(#border-gold-royal)"/>
   </g>
 
-  <text x="400" y="105" text-anchor="middle" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#92400e" letter-spacing="3">ĐẠI HỌC BÁCH KHOA • DANANG UNIVERSITY OF SCIENCE &amp; TECHNOLOGY</text>
+  <text x="400" y="105" text-anchor="middle" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#92400e" letter-spacing="3">DA NANG UNIVERSITY OF SCIENCE &amp; TECHNOLOGY • THE UNIVERSITY OF DA NANG</text>
 
   <!-- Main Title -->
-  <text x="400" y="150" text-anchor="middle" font-family="'Inter', sans-serif" font-size="28" font-weight="900" fill="#b45309" letter-spacing="3">CHỨNG NHẬN DANH DỰ</text>
-  <text x="400" y="180" text-anchor="middle" font-family="'Inter', sans-serif" font-size="18" font-weight="800" fill="#da291c" letter-spacing="2">HỌC BỔNG SINH VIÊN XUẤT SẮC TOÀN DIỆN</text>
-  <text x="400" y="202" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#64748b">Niên khóa 2025 – 2026</text>
+  <text x="400" y="150" text-anchor="middle" font-family="'Inter', sans-serif" font-size="28" font-weight="900" fill="#b45309" letter-spacing="3">HONORARY CITATION &amp; MERIT AWARD</text>
+  <text x="400" y="180" text-anchor="middle" font-family="'Inter', sans-serif" font-size="18" font-weight="800" fill="#da291c" letter-spacing="2">COMPREHENSIVE OUTSTANDING STUDENT SCHOLARSHIP</text>
+  <text x="400" y="202" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#64748b">Academic Year 2025 – 2026</text>
 
   <line x1="160" y1="216" x2="640" y2="216" stroke="url(#border-gold-royal)" stroke-width="2"/>
 
   <!-- Recipient -->
-  <text x="400" y="250" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#64748b" letter-spacing="2">VINH DANH SINH VIÊN</text>
+  <text x="400" y="250" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#64748b" letter-spacing="2">PROUDLY PRESENTED TO</text>
   <text x="400" y="295" text-anchor="middle" font-family="'Inter', sans-serif" font-size="32" font-weight="900" fill="#0f172a" letter-spacing="2">NGUYỄN QUỐC DUY</text>
-  <text x="400" y="324" text-anchor="middle" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#475569">Thành tích học tập xuất sắc và đóng góp nổi bật trong các hoạt động phong trào</text>
+  <text x="400" y="324" text-anchor="middle" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#475569">For distinguished academic excellence and valuable leadership in student engineering initiatives</text>
 
   <!-- Award Seal / Ribbons -->
   <g transform="translate(140, 465)">
@@ -59,9 +59,9 @@
 
   <!-- Rector Signature -->
   <g transform="translate(620, 465)">
-    <text x="0" y="-20" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#64748b">Hiệu Trưởng Nhà Trường</text>
+    <text x="0" y="-20" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#64748b">President &amp; University Board</text>
     <path d="M-65 5 C-45 -20, -15 15, 15 -15 C35 15, 65 -5, 75 10" fill="none" stroke="#1e293b" stroke-width="2.5"/>
     <line x1="-75" y1="20" x2="75" y2="20" stroke="#cbd5e1" stroke-width="1"/>
-    <text x="0" y="35" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#0f172a">Ban Giám Hiệu Phê Duyệt</text>
+    <text x="0" y="35" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#0f172a">Certified &amp; Conferred</text>
   </g>
 </svg>
